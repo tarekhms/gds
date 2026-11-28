@@ -740,6 +740,239 @@ p {
   color: var(--cyan);
 }
 
+.projects {
+  background: #f2f5f8;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.projects-link {
+  margin-top: 32px;
+}
+
+.projects-page h1 {
+  margin: 0;
+  font-size: clamp(39px, 4.2vw, 54px);
+  font-weight: 600;
+  letter-spacing: -.065em;
+  line-height: 1.12;
+}
+
+.projects-page h1 span {
+  color: var(--blue);
+}
+
+.project-card {
+  background: var(--white);
+}
+
+.project-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.project-photo-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.project-photo-trigger:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+.project-image-gallery {
+  position: relative;
+}
+
+.project-image-nav,
+.project-image-position {
+  position: absolute;
+  color: var(--white);
+  background: rgb(16 26 44 / 80%);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.project-image-nav {
+  top: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.project-image-previous {
+  left: 12px;
+}
+
+.project-image-next {
+  right: 12px;
+}
+
+.project-image-position {
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.project-image-gallery:hover .project-image-nav,
+.project-image-gallery:hover .project-image-position,
+.project-image-gallery:focus-within .project-image-nav,
+.project-image-gallery:focus-within .project-image-position {
+  opacity: 1;
+}
+
+.project-image-gallery:hover .project-image-nav,
+.project-image-gallery:focus-within .project-image-nav {
+  pointer-events: auto;
+}
+
+.project-image-nav:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 700px) {
+  .project-image-nav,
+  .project-image-position {
+    opacity: 1;
+  }
+
+  .project-image-nav {
+    pointer-events: auto;
+  }
+}
+
+.project-lightbox {
+  width: min(1000px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100% - 32px);
+  padding: 16px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--white);
+  background: var(--navy);
+}
+
+.project-lightbox::backdrop {
+  background: rgb(0 0 0 / 85%);
+}
+
+.project-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.project-lightbox-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.project-lightbox-close,
+.project-lightbox-nav {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgb(77 92 110 / 80%);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.project-lightbox-close:focus-visible,
+.project-lightbox-nav:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.project-lightbox-content {
+  position: relative;
+}
+
+.project-lightbox-image {
+  width: 100%;
+  height: min(70vh, 700px);
+  object-fit: contain;
+}
+
+.project-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.project-lightbox-nav[hidden] {
+  display: none;
+}
+
+.project-lightbox-previous {
+  left: 8px;
+}
+
+.project-lightbox-next {
+  right: 8px;
+}
+
+.project-lightbox-position {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+.project-copy {
+  padding: 24px;
+}
+
+.project-label {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.project-copy h3 {
+  margin: 12px 0 9px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: -.03em;
+}
+
+.project-copy p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .gallery {
   background: var(--white);
 }
@@ -1489,6 +1722,11 @@ p {
   .service-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .service-card {

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Projectbeheer | GDS Window Cleaning</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="/">GDS Window Cleaning</a>
+      <a href="/">Naar de website</a>
+    </div>
+  </header>
+  <main class="container">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">GDS WINDOW CLEANING</p>
+        <h1>Projectbeheer</h1>
+        <p>Beheer de projecten en foto's op de website.</p>
+      </div>
+      <button id="logout" class="secondary" type="button" hidden>Afmelden</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="login-section" class="panel" hidden>
+      <h2>Aanmelden</h2>
+      <form id="login-form">
+        <label for="password">Beheerderswachtwoord</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Aanmelden</button>
+      </form>
+    </section>
+    <div id="dashboard" hidden>
+      <section class="panel">
+        <div class="section-title">
+          <h2>Projecten</h2>
+          <button id="new-project" class="secondary" type="button">Nieuw project</button>
+        </div>
+        <p class="hint">Wijzig de volgorde met de pijltjes; wijzigingen worden direct opgeslagen.</p>
+        <div id="project-list"></div>
+      </section>
+      <section class="panel" id="editor" hidden>
+        <h2 id="editor-title">Nieuw project</h2>
+        <form id="project-form">
+          <label for="title">Titel</label>
+          <input id="title" name="title" maxlength="100" required>
+          <label for="label">Categorie</label>
+          <input id="label" name="label" maxlength="50" placeholder="Bijvoorbeeld: ZAKELIJK" required>
+          <label for="description">Beschrijving</label>
+          <textarea id="description" name="description" maxlength="1000" rows="4" required></textarea>
+          <label class="checkbox-label">
+            <input id="show-on-home" name="showOnHome" type="checkbox" checked>
+            Toon op de homepagina
+          </label>
+          <p class="hint">Uitgevinkte projecten blijven zichtbaar op de pagina met alle projecten.</p>
+          <fieldset id="existing-photos" hidden>
+            <legend>Huidige foto's</legend>
+            <p>Wijzig de volgorde met de pijltjes. De eerste foto is de omslagfoto. Sla het project op om wijzigingen te bewaren.</p>
+            <div id="photo-list"></div>
+          </fieldset>
+          <label for="photos">Foto's toevoegen</label>
+          <input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <p class="hint">JPEG, PNG of WebP; maximaal 5 MB per foto, 10 per keer en 20 per project. Nieuwe foto's kun je na het opslaan sorteren.</p>
+          <div class="actions">
+            <button type="submit">Project opslaan</button>
+            <button id="cancel" class="secondary" type="button">Annuleren</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

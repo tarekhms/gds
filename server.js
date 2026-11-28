@@ -2,6 +2,7 @@ const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
 const nodemailer = require('nodemailer');
+const setupProjects = require('./projects');
 
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
@@ -83,9 +84,14 @@ function sendPublicFile(fileName, contentType) {
 }
 
 app.get('/', sendPublicFile('index.html', 'html'));
+app.get('/projecten', sendPublicFile('projecten.html', 'html'));
 app.get('/styles.css', sendPublicFile('styles.css', 'css'));
 app.get('/script.js', sendPublicFile('script.js', 'js'));
 app.get('/favicon.png', sendPublicFile('favicon.png', 'png'));
+app.get('/admin', sendPublicFile('admin.html', 'html'));
+app.get('/admin.css', sendPublicFile('admin.css', 'css'));
+app.get('/admin.js', sendPublicFile('admin.js', 'js'));
+setupProjects(app);
 app.get(
   [
     '/796691243_122101763667465598_2605406461141275375_n.jpg',
